@@ -27,7 +27,7 @@
           "asset": "assets/shared/top-nav.png",
           "width": 375,
           "height": 56,
-          "exportScale": 4
+          "exportScale": 5
         },
         {
           "id": "bottom-nav",
@@ -42,7 +42,7 @@
           "asset": "assets/shared/bottom-nav.png",
           "width": 375,
           "height": 50,
-          "exportScale": 4
+          "exportScale": 5
         }
       ],
       "secondaryTabs": {
@@ -62,7 +62,7 @@
             "pageId": "visual",
             "width": 118,
             "height": 32,
-            "exportScale": 4,
+            "exportScale": 5,
             "cycleX": 0,
             "active": "assets/option-a/secondary-tabs/runway-genius-active.png",
             "inactive": "assets/option-a/secondary-tabs/runway-genius-inactive.png"
@@ -73,7 +73,7 @@
             "pageId": "visual",
             "width": 50,
             "height": 32,
-            "exportScale": 4,
+            "exportScale": 5,
             "cycleX": 129,
             "active": "assets/option-a/secondary-tabs/video-active.png",
             "inactive": "assets/option-a/secondary-tabs/video-inactive.png"
@@ -84,7 +84,7 @@
             "pageId": "today",
             "width": 51,
             "height": 32,
-            "exportScale": 4,
+            "exportScale": 5,
             "cycleX": 190,
             "active": "assets/option-a/secondary-tabs/today-active.png",
             "inactive": "assets/option-a/secondary-tabs/today-inactive.png"
@@ -95,7 +95,7 @@
             "pageId": "business",
             "width": 70,
             "height": 32,
-            "exportScale": 4,
+            "exportScale": 5,
             "cycleX": 252,
             "active": "assets/option-a/secondary-tabs/business-active.png",
             "inactive": "assets/option-a/secondary-tabs/business-inactive.png"
@@ -106,7 +106,7 @@
             "pageId": "street-style",
             "width": 95,
             "height": 32,
-            "exportScale": 4,
+            "exportScale": 5,
             "cycleX": 333,
             "active": "assets/option-a/secondary-tabs/street-style-active.png",
             "inactive": "assets/option-a/secondary-tabs/street-style-inactive.png"
@@ -117,7 +117,7 @@
             "pageId": "shopping",
             "width": 78,
             "height": 32,
-            "exportScale": 4,
+            "exportScale": 5,
             "cycleX": 439,
             "active": "assets/option-a/secondary-tabs/shopping-active.png",
             "inactive": "assets/option-a/secondary-tabs/shopping-inactive.png"
@@ -128,7 +128,7 @@
             "pageId": "beauty",
             "width": 57,
             "height": 32,
-            "exportScale": 4,
+            "exportScale": 5,
             "cycleX": 528,
             "active": "assets/option-a/secondary-tabs/beauty-active.png",
             "inactive": "assets/option-a/secondary-tabs/beauty-inactive.png"
@@ -139,7 +139,7 @@
             "pageId": "culture",
             "width": 65,
             "height": 32,
-            "exportScale": 4,
+            "exportScale": 5,
             "cycleX": 596,
             "active": "assets/option-a/secondary-tabs/culture-active.png",
             "inactive": "assets/option-a/secondary-tabs/culture-inactive.png"
@@ -150,7 +150,7 @@
             "pageId": "fashion",
             "width": 66,
             "height": 32,
-            "exportScale": 4,
+            "exportScale": 5,
             "cycleX": 672,
             "active": "assets/option-a/secondary-tabs/fashion-active.png",
             "inactive": "assets/option-a/secondary-tabs/fashion-inactive.png"
@@ -161,7 +161,7 @@
             "pageId": "weddings",
             "width": 80,
             "height": 32,
-            "exportScale": 4,
+            "exportScale": 5,
             "cycleX": 749,
             "active": "assets/option-a/secondary-tabs/weddings-active.png",
             "inactive": "assets/option-a/secondary-tabs/weddings-inactive.png"
@@ -192,7 +192,7 @@
               "asset": "assets/option-a/today/01-hero.png",
               "width": 375,
               "height": 664,
-              "exportScale": 4
+              "exportScale": 5
             },
             {
               "id": "first-stories",
@@ -202,7 +202,7 @@
               "asset": "assets/option-a/today/02-first-stories.png",
               "width": 375,
               "height": 900,
-              "exportScale": 4
+              "exportScale": 5
             },
             {
               "id": "runway-and-shopping",
@@ -212,7 +212,7 @@
               "asset": "assets/option-a/today/03-runway-and-shopping.png",
               "width": 375,
               "height": 1521,
-              "exportScale": 4
+              "exportScale": 5
             },
             {
               "id": "beauty-and-recommended-heading",
@@ -222,7 +222,7 @@
               "asset": "assets/option-a/today/04-beauty-and-recommended-heading.png",
               "width": 375,
               "height": 655,
-              "exportScale": 4
+              "exportScale": 5
             },
             {
               "id": "recommended-for-you-rail",
@@ -239,7 +239,7 @@
               "asset": "assets/option-a/today/05-latest-stories.png",
               "width": 375,
               "height": 836,
-              "exportScale": 4
+              "exportScale": 5
             },
             {
               "id": "more-stories",
@@ -249,7 +249,7 @@
               "asset": "assets/option-a/today/06-more-stories.png",
               "width": 375,
               "height": 981,
-              "exportScale": 4
+              "exportScale": 5
             }
           ],
           "continuation": {
@@ -259,13 +259,13 @@
               "asset": "assets/shared/latest-stories/story-placeholder.png",
               "width": 375,
               "height": 111,
-              "exportScale": 4
+              "exportScale": 5
             },
             "ad": {
               "asset": "assets/shared/latest-stories/ad-placeholder.png",
               "width": 375,
               "height": 105,
-              "exportScale": 4
+              "exportScale": 5
             }
           }
         },
@@ -275,7 +275,7 @@
             "height": 5980
           },
           "bodyAsset": "assets/option-a/placeholders/visual.png",
-          "exportScale": 3,
+          "exportScale": 5,
           "mediaGrey": "#d9d9d9"
         },
         "business": {
@@ -284,7 +284,7 @@
             "height": 5897
           },
           "bodyAsset": "assets/option-a/placeholders/business.png",
-          "exportScale": 3,
+          "exportScale": 5,
           "mediaGrey": "#d9d9d9"
         },
         "shopping": {
@@ -293,7 +293,7 @@
             "height": 5897
           },
           "bodyAsset": "assets/option-a/placeholders/shopping.png",
-          "exportScale": 3,
+          "exportScale": 5,
           "mediaGrey": "#a0a0a0"
         },
         "street-style": {
@@ -302,7 +302,7 @@
             "height": 5897
           },
           "bodyAsset": "assets/option-a/placeholders/street-style.png",
-          "exportScale": 3,
+          "exportScale": 5,
           "mediaGrey": "#cacaca"
         },
         "beauty": {
@@ -311,7 +311,7 @@
             "height": 5897
           },
           "bodyAsset": "assets/option-a/placeholders/beauty.png",
-          "exportScale": 3,
+          "exportScale": 5,
           "mediaGrey": "#e5e5e5"
         },
         "culture": {
@@ -320,7 +320,7 @@
             "height": 5897
           },
           "bodyAsset": "assets/option-a/placeholders/culture.png",
-          "exportScale": 3,
+          "exportScale": 5,
           "mediaGrey": "#d0d0d0"
         },
         "fashion": {
@@ -329,7 +329,7 @@
             "height": 5897
           },
           "bodyAsset": "assets/option-a/placeholders/fashion.png",
-          "exportScale": 3,
+          "exportScale": 5,
           "mediaGrey": "#bcbcbc"
         },
         "weddings": {
@@ -338,7 +338,7 @@
             "height": 5897
           },
           "bodyAsset": "assets/option-a/placeholders/weddings.png",
-          "exportScale": 3,
+          "exportScale": 5,
           "mediaGrey": "#dddddd"
         }
       },
@@ -414,7 +414,7 @@
               "asset": "assets/option-a/recommended-for-you/card-01.png",
               "width": 255,
               "height": 340,
-              "exportScale": 4
+              "exportScale": 5
             },
             {
               "id": "card-02",
@@ -422,7 +422,7 @@
               "asset": "assets/option-a/recommended-for-you/card-02.png",
               "width": 255,
               "height": 340,
-              "exportScale": 4
+              "exportScale": 5
             },
             {
               "id": "card-03",
@@ -430,7 +430,7 @@
               "asset": "assets/option-a/recommended-for-you/card-03.png",
               "width": 255,
               "height": 340,
-              "exportScale": 4
+              "exportScale": 5
             },
             {
               "id": "card-04",
@@ -438,7 +438,7 @@
               "asset": "assets/option-a/recommended-for-you/card-04.png",
               "width": 255,
               "height": 340,
-              "exportScale": 4
+              "exportScale": 5
             }
           ],
           "consumesHorizontalGesture": true

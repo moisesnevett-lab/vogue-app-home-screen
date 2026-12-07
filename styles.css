@@ -39,17 +39,17 @@ body {
 .menu-option {
   position: absolute;
   display: block;
-  inset-inline-start: 8%;
-  inline-size: 84%;
-  block-size: calc(32 * 100% / 812);
+  inset-inline-start: calc(16 * 100% / 375);
+  inline-size: calc(343 * 100% / 375);
+  block-size: calc(48 * 100% / 812);
 }
 
 .menu-option-a {
-  inset-block-start: calc(324 * 100% / 812);
+  inset-block-start: calc(311 * 100% / 812);
 }
 
 .menu-option-b {
-  inset-block-start: calc(488 * 100% / 812);
+  inset-block-start: calc(492 * 100% / 812);
 }
 
 .menu-option:focus-visible {

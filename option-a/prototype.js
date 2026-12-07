@@ -30,6 +30,24 @@ function animate(element, keyframes, duration) {
   return element.animate(keyframes, { duration, easing: "ease-out" });
 }
 
+const tabVelocityWindowMs = 90;
+
+function rememberTabMotion(samples, event) {
+  samples.push({ x: event.clientX, time: event.timeStamp });
+  while (samples.length > 2 && event.timeStamp - samples[1].time > tabVelocityWindowMs) {
+    samples.shift();
+  }
+}
+
+function tabReleaseVelocity(samples, releaseTime, scale) {
+  const last = samples.at(-1);
+  if (releaseTime - last.time > 70) return 0;
+  const first = samples.find(({ time }) => last.time - time <= tabVelocityWindowMs);
+  const elapsed = Math.max(12, last.time - first.time);
+  const velocity = (first.x - last.x) / (elapsed * scale);
+  return Math.max(-2.4, Math.min(2.4, velocity));
+}
+
 function enableMouseRailDrag(rail) {
   let drag;
 
@@ -140,6 +158,7 @@ function buildPrototype(viewport, option) {
   let selectedId = option.initialState;
   let stripCenter = normalizeCenter(tabCenter(tabsById.get(secondaryTabs.defaultCentered)));
   let centring;
+  let stripGlideFrame = null;
   let feedFade;
   let disconnectContinuation;
   let stripScrollAnchor = 0;
@@ -226,6 +245,35 @@ function buildPrototype(viewport, option) {
     track.style.transform = stripTransform(stripCenter);
   }
 
+  function stopStripGlide() {
+    if (stripGlideFrame === null) return;
+    cancelAnimationFrame(stripGlideFrame);
+    stripGlideFrame = null;
+    updateTabButtons();
+  }
+
+  function glideStrip(velocity) {
+    if (motionPreference.matches || Math.abs(velocity) < 0.075) return;
+    const decayMs = 150;
+    let lastTime = performance.now();
+
+    function step(now) {
+      const elapsed = Math.max(0, now - lastTime);
+      const nextVelocity = velocity * Math.exp(-elapsed / decayMs);
+      setStripCenter(stripCenter + (velocity - nextVelocity) * decayMs);
+      velocity = nextVelocity;
+      lastTime = now;
+
+      if (Math.abs(velocity) >= 0.025) {
+        stripGlideFrame = requestAnimationFrame(step);
+      } else {
+        stripGlideFrame = null;
+        updateTabButtons();
+      }
+    }
+    stripGlideFrame = requestAnimationFrame(step);
+  }
+
   function stopCentring() {
     if (!centring) return;
     const translateX = new DOMMatrixReadOnly(getComputedStyle(track).transform).m41;
@@ -235,6 +283,7 @@ function buildPrototype(viewport, option) {
   }
 
   function centreTab(tab) {
+    stopStripGlide();
     stopCentring();
     const start = stripCenter;
     const destination = tabCenter(tab) + closestCopy(tab, start) * cycleWidth;
@@ -276,6 +325,7 @@ function buildPrototype(viewport, option) {
   }
 
   function setStripVisible(visible) {
+    if (!visible) stopStripGlide();
     strip.classList.toggle("is-hidden", !visible);
     strip.inert = !visible;
   }
@@ -299,8 +349,10 @@ function buildPrototype(viewport, option) {
   strip.addEventListener("pointerdown", (event) => {
     if (!event.isPrimary || event.button !== 0) return;
     suppressTabClick = false;
+    stopStripGlide();
     stopCentring();
-    tabDrag = { id: event.pointerId, x: event.clientX, y: event.clientY, center: stripCenter, dragging: false };
+    tabDrag = { id: event.pointerId, x: event.clientX, y: event.clientY, center: stripCenter, dragging: false, samples: [] };
+    rememberTabMotion(tabDrag.samples, event);
   });
   window.addEventListener("pointermove", (event) => {
     if (tabDrag?.id !== event.pointerId) return;
@@ -311,15 +363,22 @@ function buildPrototype(viewport, option) {
       strip.setPointerCapture(event.pointerId);
       strip.classList.add("is-dragging");
     }
-    if (tabDrag.dragging) setStripCenter(tabDrag.center - dx / canvasScale());
+    if (tabDrag.dragging) {
+      setStripCenter(tabDrag.center - dx / canvasScale());
+      rememberTabMotion(tabDrag.samples, event);
+    }
   });
   function endTabDrag(event) {
     if (tabDrag?.id !== event.pointerId) return;
     suppressTabClick = tabDrag.dragging ||
       Math.hypot(event.clientX - tabDrag.x, event.clientY - tabDrag.y) > 6;
+    const velocity = tabDrag.dragging && event.type === "pointerup"
+      ? tabReleaseVelocity(tabDrag.samples, event.timeStamp, canvasScale())
+      : 0;
     tabDrag = undefined;
     strip.classList.remove("is-dragging");
     updateTabButtons();
+    glideStrip(velocity);
   }
   window.addEventListener("pointerup", endTabDrag);
   window.addEventListener("pointercancel", endTabDrag);
@@ -385,6 +444,7 @@ function buildPrototype(viewport, option) {
 
   motionPreference.addEventListener("change", () => {
     if (!motionPreference.matches) return;
+    stopStripGlide();
     centring?.cancel();
     centring = null;
     feedFade?.cancel();

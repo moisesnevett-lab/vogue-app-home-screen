@@ -22,6 +22,12 @@ body {
   background: white;
 }
 
+@media (max-width: 600px), (pointer: coarse) {
+  .prototype {
+    max-inline-size: none;
+  }
+}
+
 .prototype img {
   display: block;
   user-select: none;

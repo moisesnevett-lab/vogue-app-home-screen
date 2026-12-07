@@ -1,0 +1,488 @@
+{
+  "schemaVersion": 1,
+  "project": "Vogue prototype",
+  "viewport": {
+    "width": 375,
+    "height": 812,
+    "orientation": "portrait",
+    "heightIsReference": true,
+    "maxContentWidth": 375,
+    "exportScaleByAsset": true
+  },
+  "prototypes": [
+    {
+      "id": "option-a",
+      "initialState": "today",
+      "fixedLayers": [
+        {
+          "id": "top-nav",
+          "edge": "top",
+          "zIndex": 30,
+          "sourceBounds": {
+            "x": 0,
+            "y": 62,
+            "width": 375,
+            "height": 56
+          },
+          "asset": "assets/shared/top-nav.png",
+          "width": 375,
+          "height": 56,
+          "exportScale": 2
+        },
+        {
+          "id": "bottom-nav",
+          "edge": "bottom",
+          "zIndex": 30,
+          "sourceBounds": {
+            "x": 0,
+            "y": 6047,
+            "width": 375,
+            "height": 50
+          },
+          "asset": "assets/shared/bottom-nav.png",
+          "width": 375,
+          "height": 50,
+          "exportScale": 2
+        }
+      ],
+      "secondaryTabs": {
+        "scope": "direction-aware-sticky",
+        "height": 32,
+        "gap": 11,
+        "cycleWidth": 840,
+        "defaultCentered": "today",
+        "loop": true,
+        "usesSeparateOffsetAndSelection": true,
+        "activeStyle": "active",
+        "inactiveStyle": "inactive",
+        "tabs": [
+          {
+            "id": "runway-genius",
+            "label": "Runway Genius",
+            "pageId": "visual",
+            "width": 118,
+            "height": 32,
+            "exportScale": 2,
+            "cycleX": 0,
+            "active": "assets/option-a/secondary-tabs/runway-genius-active.png",
+            "inactive": "assets/option-a/secondary-tabs/runway-genius-inactive.png"
+          },
+          {
+            "id": "video",
+            "label": "Video",
+            "pageId": "visual",
+            "width": 50,
+            "height": 32,
+            "exportScale": 2,
+            "cycleX": 129,
+            "active": "assets/option-a/secondary-tabs/video-active.png",
+            "inactive": "assets/option-a/secondary-tabs/video-inactive.png"
+          },
+          {
+            "id": "today",
+            "label": "Today",
+            "pageId": "today",
+            "width": 51,
+            "height": 32,
+            "exportScale": 2,
+            "cycleX": 190,
+            "active": "assets/option-a/secondary-tabs/today-active.png",
+            "inactive": "assets/option-a/secondary-tabs/today-inactive.png"
+          },
+          {
+            "id": "business",
+            "label": "Business",
+            "pageId": "business",
+            "width": 70,
+            "height": 32,
+            "exportScale": 2,
+            "cycleX": 252,
+            "active": "assets/option-a/secondary-tabs/business-active.png",
+            "inactive": "assets/option-a/secondary-tabs/business-inactive.png"
+          },
+          {
+            "id": "street-style",
+            "label": "Street Style",
+            "pageId": "street-style",
+            "width": 95,
+            "height": 32,
+            "exportScale": 2,
+            "cycleX": 333,
+            "active": "assets/option-a/secondary-tabs/street-style-active.png",
+            "inactive": "assets/option-a/secondary-tabs/street-style-inactive.png"
+          },
+          {
+            "id": "shopping",
+            "label": "Shopping",
+            "pageId": "shopping",
+            "width": 78,
+            "height": 32,
+            "exportScale": 2,
+            "cycleX": 439,
+            "active": "assets/option-a/secondary-tabs/shopping-active.png",
+            "inactive": "assets/option-a/secondary-tabs/shopping-inactive.png"
+          },
+          {
+            "id": "beauty",
+            "label": "Beauty",
+            "pageId": "beauty",
+            "width": 57,
+            "height": 32,
+            "exportScale": 2,
+            "cycleX": 528,
+            "active": "assets/option-a/secondary-tabs/beauty-active.png",
+            "inactive": "assets/option-a/secondary-tabs/beauty-inactive.png"
+          },
+          {
+            "id": "culture",
+            "label": "Culture",
+            "pageId": "culture",
+            "width": 65,
+            "height": 32,
+            "exportScale": 2,
+            "cycleX": 596,
+            "active": "assets/option-a/secondary-tabs/culture-active.png",
+            "inactive": "assets/option-a/secondary-tabs/culture-inactive.png"
+          },
+          {
+            "id": "fashion",
+            "label": "Fashion",
+            "pageId": "fashion",
+            "width": 66,
+            "height": 32,
+            "exportScale": 2,
+            "cycleX": 672,
+            "active": "assets/option-a/secondary-tabs/fashion-active.png",
+            "inactive": "assets/option-a/secondary-tabs/fashion-inactive.png"
+          },
+          {
+            "id": "weddings",
+            "label": "Weddings",
+            "pageId": "weddings",
+            "width": 80,
+            "height": 32,
+            "exportScale": 2,
+            "cycleX": 749,
+            "active": "assets/option-a/secondary-tabs/weddings-active.png",
+            "inactive": "assets/option-a/secondary-tabs/weddings-inactive.png"
+          }
+        ],
+        "selectedOn": "tap or content swipe",
+        "position": "first row of the feed at the top and pinned beneath the fixed header when revealed mid-scroll",
+        "reentry": {
+          "trigger": "upward scroll anywhere in the feed, or at the top",
+          "hideTrigger": "downward scroll away from the top",
+          "directionThresholdCssPx": 4,
+          "effect": "slide down to reveal, slide up to hide",
+          "durationMs": 200
+        }
+      },
+      "pages": {
+        "today": {
+          "bodySize": {
+            "width": 375,
+            "height": 5897
+          },
+          "segments": [
+            {
+              "id": "hero",
+              "kind": "image",
+              "y": 0,
+              "sourceY": 150,
+              "asset": "assets/option-a/today/01-hero.png",
+              "width": 375,
+              "height": 664,
+              "exportScale": 1
+            },
+            {
+              "id": "first-stories",
+              "kind": "image",
+              "y": 664,
+              "sourceY": 814,
+              "asset": "assets/option-a/today/02-first-stories.png",
+              "width": 375,
+              "height": 900,
+              "exportScale": 1
+            },
+            {
+              "id": "runway-and-shopping",
+              "kind": "image",
+              "y": 1564,
+              "sourceY": 1714,
+              "asset": "assets/option-a/today/03-runway-and-shopping.png",
+              "width": 375,
+              "height": 1521,
+              "exportScale": 1
+            },
+            {
+              "id": "beauty-and-recommended-heading",
+              "kind": "image",
+              "y": 3085,
+              "sourceY": 3235,
+              "asset": "assets/option-a/today/04-beauty-and-recommended-heading.png",
+              "width": 375,
+              "height": 655,
+              "exportScale": 1
+            },
+            {
+              "id": "recommended-for-you-rail",
+              "kind": "region",
+              "regionId": "recommended-for-you",
+              "y": 3740,
+              "height": 340
+            },
+            {
+              "id": "latest-stories",
+              "kind": "image",
+              "y": 4080,
+              "sourceY": 4230,
+              "asset": "assets/option-a/today/05-latest-stories.png",
+              "width": 375,
+              "height": 836,
+              "exportScale": 1
+            },
+            {
+              "id": "more-stories",
+              "kind": "image",
+              "y": 4916,
+              "sourceY": 5066,
+              "asset": "assets/option-a/today/06-more-stories.png",
+              "width": 375,
+              "height": 981,
+              "exportScale": 1
+            }
+          ],
+          "continuation": {
+            "firstBatchStories": 2,
+            "storiesPerAd": 3,
+            "story": {
+              "asset": "assets/shared/latest-stories/story-placeholder.png",
+              "width": 375,
+              "height": 111,
+              "exportScale": 1
+            },
+            "ad": {
+              "asset": "assets/shared/latest-stories/ad-placeholder.png",
+              "width": 375,
+              "height": 105,
+              "exportScale": 1
+            }
+          }
+        },
+        "visual": {
+          "bodySize": {
+            "width": 375,
+            "height": 5980
+          },
+          "bodyAsset": "assets/option-a/placeholders/visual.png",
+          "exportScale": 1,
+          "mediaGrey": "#d9d9d9"
+        },
+        "business": {
+          "bodySize": {
+            "width": 375,
+            "height": 5897
+          },
+          "bodyAsset": "assets/option-a/placeholders/business.png",
+          "exportScale": 1,
+          "mediaGrey": "#d9d9d9"
+        },
+        "shopping": {
+          "bodySize": {
+            "width": 375,
+            "height": 5897
+          },
+          "bodyAsset": "assets/option-a/placeholders/shopping.png",
+          "exportScale": 1,
+          "mediaGrey": "#a0a0a0"
+        },
+        "street-style": {
+          "bodySize": {
+            "width": 375,
+            "height": 5897
+          },
+          "bodyAsset": "assets/option-a/placeholders/street-style.png",
+          "exportScale": 1,
+          "mediaGrey": "#cacaca"
+        },
+        "beauty": {
+          "bodySize": {
+            "width": 375,
+            "height": 5897
+          },
+          "bodyAsset": "assets/option-a/placeholders/beauty.png",
+          "exportScale": 1,
+          "mediaGrey": "#e5e5e5"
+        },
+        "culture": {
+          "bodySize": {
+            "width": 375,
+            "height": 5897
+          },
+          "bodyAsset": "assets/option-a/placeholders/culture.png",
+          "exportScale": 1,
+          "mediaGrey": "#d0d0d0"
+        },
+        "fashion": {
+          "bodySize": {
+            "width": 375,
+            "height": 5897
+          },
+          "bodyAsset": "assets/option-a/placeholders/fashion.png",
+          "exportScale": 1,
+          "mediaGrey": "#bcbcbc"
+        },
+        "weddings": {
+          "bodySize": {
+            "width": 375,
+            "height": 5897
+          },
+          "bodyAsset": "assets/option-a/placeholders/weddings.png",
+          "exportScale": 1,
+          "mediaGrey": "#dddddd"
+        }
+      },
+      "transitions": {
+        "runway-genius": {
+          "contentSwipeLeft": "video",
+          "contentSwipeRight": "weddings"
+        },
+        "video": {
+          "contentSwipeLeft": "today",
+          "contentSwipeRight": "runway-genius"
+        },
+        "today": {
+          "contentSwipeLeft": "business",
+          "contentSwipeRight": "video"
+        },
+        "business": {
+          "contentSwipeLeft": "street-style",
+          "contentSwipeRight": "today"
+        },
+        "street-style": {
+          "contentSwipeLeft": "shopping",
+          "contentSwipeRight": "business"
+        },
+        "shopping": {
+          "contentSwipeLeft": "beauty",
+          "contentSwipeRight": "street-style"
+        },
+        "beauty": {
+          "contentSwipeLeft": "culture",
+          "contentSwipeRight": "shopping"
+        },
+        "culture": {
+          "contentSwipeLeft": "fashion",
+          "contentSwipeRight": "beauty"
+        },
+        "fashion": {
+          "contentSwipeLeft": "weddings",
+          "contentSwipeRight": "culture"
+        },
+        "weddings": {
+          "contentSwipeLeft": "runway-genius",
+          "contentSwipeRight": "fashion"
+        }
+      },
+      "regions": [
+        {
+          "id": "recommended-for-you",
+          "pageId": "today",
+          "kind": "free-scroll-x",
+          "initialOffset": 0,
+          "bounds": {
+            "x": 0,
+            "y": 3740,
+            "width": 375,
+            "height": 340
+          },
+          "coordinateSpace": "relative to the Today body, after the secondary tabs",
+          "headingSourceBounds": {
+            "x": 0,
+            "y": 3820,
+            "width": 375,
+            "height": 54
+          },
+          "horizontalPadding": 16,
+          "gap": 16,
+          "trackWidth": 1100,
+          "endBehavior": "stop",
+          "cards": [
+            {
+              "id": "card-01",
+              "railX": 16,
+              "asset": "assets/option-a/recommended-for-you/card-01.png",
+              "width": 255,
+              "height": 340,
+              "exportScale": 2
+            },
+            {
+              "id": "card-02",
+              "railX": 287,
+              "asset": "assets/option-a/recommended-for-you/card-02.png",
+              "width": 255,
+              "height": 340,
+              "exportScale": 2
+            },
+            {
+              "id": "card-03",
+              "railX": 558,
+              "asset": "assets/option-a/recommended-for-you/card-03.png",
+              "width": 255,
+              "height": 340,
+              "exportScale": 2
+            },
+            {
+              "id": "card-04",
+              "railX": 829,
+              "asset": "assets/option-a/recommended-for-you/card-04.png",
+              "width": 255,
+              "height": 340,
+              "exportScale": 2
+            }
+          ],
+          "consumesHorizontalGesture": true
+        }
+      ],
+      "animation": {
+        "pageFadeMs": 200,
+        "cardFadeMs": 200,
+        "todaySectionFadeMs": 200,
+        "maxMs": 300,
+        "reducedMotionMs": 0
+      },
+      "behavior": {
+        "bodySwipe": {
+          "axis": "x",
+          "exclude": [
+            "secondary-tabs",
+            "recommended-for-you",
+            "fixed-navigation"
+          ],
+          "directionRatio": 1.25,
+          "minDistanceCssPx": 44,
+          "wrap": true
+        },
+        "tabChange": {
+          "scrollTop": 0,
+          "centerSelected": true,
+          "resetTodayRailWhenLeaving": true
+        },
+        "sameTabTap": {
+          "centerSelected": true,
+          "preserveScroll": true
+        },
+        "menuHref": "../",
+        "vogueLogoHotspot": {
+          "layerId": "top-nav",
+          "bounds": {
+            "x": 147,
+            "y": 8,
+            "width": 80,
+            "height": 40
+          }
+        }
+      }
+    }
+  ]
+}

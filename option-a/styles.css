@@ -1,0 +1,160 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: white;
+}
+
+.prototype {
+  --unit: calc(100cqw / var(--design-width));
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  inline-size: 100%;
+  max-inline-size: var(--max-width, 375px);
+  block-size: 100vh;
+  block-size: 100dvh;
+  margin-inline: auto;
+  padding-block: env(safe-area-inset-top) env(safe-area-inset-bottom);
+  container-type: inline-size;
+  background: white;
+}
+
+.prototype img {
+  display: block;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.fixed-bar {
+  position: relative;
+  z-index: 2;
+  background: white;
+}
+
+.fixed-bar img,
+.feed-image {
+  inline-size: 100%;
+  block-size: auto;
+}
+
+#vogue-logo-target {
+  position: absolute;
+}
+
+.bottom-menu-target {
+  display: block;
+}
+
+.bottom-menu-target:focus-visible,
+#vogue-logo-target:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.scroller {
+  min-inline-size: 0;
+  overflow: hidden auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: none;
+}
+
+.secondary-tabs {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  overflow: clip;
+  background: white;
+  touch-action: pan-y pinch-zoom;
+  transition: transform var(--strip-slide-duration) ease-out;
+  user-select: none;
+}
+
+.secondary-tabs.is-hidden {
+  pointer-events: none;
+  transform: translateY(-100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .secondary-tabs {
+    transition: none;
+  }
+}
+
+.tab-track {
+  position: relative;
+  inline-size: calc(var(--track-width) * var(--unit));
+  block-size: calc(var(--strip-height) * var(--unit));
+}
+
+.secondary-tab {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: calc(var(--tab-x) * var(--unit));
+  display: block;
+  inline-size: calc(var(--tab-width) * var(--unit));
+  padding: 0;
+  border: 0;
+  background: white;
+  cursor: grab;
+}
+
+.secondary-tab img {
+  inline-size: 100%;
+  block-size: auto;
+  pointer-events: none;
+}
+
+.secondary-tab[aria-selected="true"] .tab-inactive,
+.secondary-tab[aria-selected="false"] .tab-active {
+  display: none;
+}
+
+.feed-image {
+  touch-action: pan-y pinch-zoom;
+}
+
+.story-feed-end {
+  block-size: 1px;
+  overflow-anchor: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .story-feed-batch.is-awaiting-reveal {
+    opacity: 0;
+  }
+}
+
+.recommendation-rail {
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+.recommendation-track {
+  display: flex;
+  inline-size: max-content;
+  padding-inline: calc(var(--rail-padding) * var(--unit));
+  gap: calc(var(--card-gap) * var(--unit));
+}
+
+.recommendation-track img {
+  flex: none;
+  inline-size: calc(var(--card-width) * var(--unit));
+  block-size: auto;
+}
+
+.secondary-tabs.is-dragging button,
+.recommendation-rail.is-dragging {
+  cursor: grabbing;
+}
+
+.scroller:focus-visible,
+.secondary-tab:focus-visible,
+.recommendation-rail:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}

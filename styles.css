@@ -5,22 +5,54 @@
 html,
 body {
   margin: 0;
-  min-width: 0;
 }
 
 body {
-  overflow-x: hidden;
-  background: #fff;
+  --screen-height: 100vh;
+  --top-inset: env(safe-area-inset-top);
+  --bottom-inset: env(safe-area-inset-bottom);
+  display: grid;
+  place-items: center;
+  min-block-size: var(--screen-height);
+  padding-block: var(--top-inset) var(--bottom-inset);
+  background: #f4f4f4;
 }
 
-.prototype {
-  width: 100%;
+@supports (height: 100dvh) {
+  body {
+    --screen-height: 100dvh;
+  }
 }
 
-.prototype__screen {
+.landing-menu {
+  --usable-height: calc(var(--screen-height) - var(--top-inset) - var(--bottom-inset));
+  position: relative;
+  inline-size: min(100%, 375px, calc(var(--usable-height) * 375 / 812));
+}
+
+.landing-menu img {
   display: block;
-  width: 100%;
-  max-width: 375px;
-  height: auto;
-  margin-inline: auto;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.menu-option {
+  position: absolute;
+  display: block;
+  inset-inline-start: 8%;
+  inline-size: 84%;
+  block-size: calc(32 * 100% / 812);
+}
+
+.menu-option-a {
+  inset-block-start: calc(324 * 100% / 812);
+}
+
+.menu-option-b {
+  inset-block-start: calc(488 * 100% / 812);
+}
+
+.menu-option:focus-visible {
+  outline: 2px solid #222;
+  outline-offset: 3px;
 }
